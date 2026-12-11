@@ -1,6 +1,6 @@
 # Deploying AchsoKumpel
 
-AchsoKumpel runs on DEVHUBPOINT01 (`89.117.60.47`) in `~/achsokumpel`, as three
+AchsoKumpel runs on Deviofy Prod (`144.91.114.194`, deviofy-prod) in `/home/web_deploy/achsokumpel`, as three
 Docker containers:
 
 | Container | Port | Domain |
@@ -22,16 +22,16 @@ From the project folder (Git Bash):
 ```
 
 The script builds the site, uploads it, rebuilds only AchsoKumpel's containers,
-and checks that each one answers. It uses `~/.ssh_hubpoint/dev_key` and doesn't need sudo.
+and checks that each one answers. It logs in as `root@144.91.114.194` with the key `~/.ssh_deviofy/deviofy_root`.
 
 It needs `deploy/secrets/server.env`, which holds the database password and is not in git. If it's missing on your computer, see [deploy/secrets/README.md](../deploy/secrets/README.md).
 
-## One-time host setup (needs sudo)
+## One-time host setup (as root)
 
 You only do this once, when the domains are new:
 
 ```bash
-ssh -t -i ~/.ssh_hubpoint/dev_key web_deploy@89.117.60.47 "sudo bash ~/achsokumpel-setup/host-setup.sh"
+ssh -t -i ~/.ssh_deviofy/deviofy_root root@144.91.114.194 "bash /home/web_deploy/achsokumpel-setup/host-setup.sh"
 ```
 
 It installs the two nginx vhosts from `deploy/nginx/` and gets a Let's Encrypt
@@ -54,7 +54,7 @@ To use a database tool (DBeaver, TablePlus) from your computer, open a tunnel an
 connect to `localhost:5440`:
 
 ```bash
-ssh -N -L 5440:127.0.0.1:5440 -i ~/.ssh_hubpoint/dev_key web_deploy@89.117.60.47
+ssh -N -L 5440:127.0.0.1:5440 -i ~/.ssh_deviofy/deviofy_root root@144.91.114.194
 ```
 
 To back up the database:
