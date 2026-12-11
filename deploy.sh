@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# AchsoKumpel one-command deploy to DEVHUBPOINT01.
+# AchsoKumpel one-command deploy to PRODHUBPOINT01 (moved from DEV on 2026-12-11).
 #
 #   ./deploy.sh          # deploy everything (website + API)
 #   ./deploy.sh web      # only the website: landing + web app (-> 127.0.0.1:3030)
@@ -14,8 +14,8 @@
 set -euo pipefail
 
 # ---- config (override via env if ever needed) ----
-KEY="${AK_SSH_KEY:-$HOME/.ssh_hubpoint/dev_key}"
-HOST="${AK_SSH_HOST:-web_deploy@89.117.60.47}"
+KEY="${AK_SSH_KEY:-$HOME/.ssh_deviofy/deviofy_root}"
+HOST="${AK_SSH_HOST:-root@144.91.114.194}"
 SSH_OPTS=(-o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20)
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 STAGE="$ROOT_DIR/.deploy-stage"
@@ -69,7 +69,7 @@ if [[ " $services " == *" api "* ]]; then
 fi
 
 # ---- upload ----
-cyan "UPLOAD to $HOST:~/achsokumpel ($services)"
+cyan "UPLOAD to $HOST:/home/web_deploy/achsokumpel ($services)"
 tgz="$ROOT_DIR/.deploy-achsokumpel.tgz"
 tar czf "$tgz" -C "$STAGE" .
 scp_up "$tgz" "/tmp/achsokumpel.tgz"
@@ -78,7 +78,7 @@ rm -rf "$tgz" "$STAGE"
 # ---- build & run on the server (only this app's containers) ----
 ssh_do "SERVICES='$services' bash -s" <<'REMOTE'
 set -e
-D="$HOME/achsokumpel"
+D="/home/web_deploy/achsokumpel"
 mkdir -p "$D"
 for s in $SERVICES; do
   [ "$s" = web ] && rm -rf "$D/site"
