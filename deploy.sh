@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# AchsoKumpel one-command deploy to PRODHUBPOINT01 (moved from DEV on 2026-12-11).
+# AchsoKumpel one-command deploy to deviofy-prod (root@144.91.114.194).
 #
 #   ./deploy.sh          # deploy everything (website + API)
 #   ./deploy.sh web      # only the website: landing + web app (-> 127.0.0.1:3030)
@@ -69,7 +69,7 @@ if [[ " $services " == *" api "* ]]; then
 fi
 
 # ---- upload ----
-cyan "UPLOAD to $HOST:/home/web_deploy/achsokumpel ($services)"
+cyan "UPLOAD to $HOST:/srv/achsokumpel ($services)"
 tgz="$ROOT_DIR/.deploy-achsokumpel.tgz"
 tar czf "$tgz" -C "$STAGE" .
 scp_up "$tgz" "/tmp/achsokumpel.tgz"
@@ -78,7 +78,7 @@ rm -rf "$tgz" "$STAGE"
 # ---- build & run on the server (only this app's containers) ----
 ssh_do "SERVICES='$services' bash -s" <<'REMOTE'
 set -e
-D="/home/web_deploy/achsokumpel"
+D="/srv/achsokumpel"
 mkdir -p "$D"
 for s in $SERVICES; do
   [ "$s" = web ] && rm -rf "$D/site"

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# One-time host setup for AchsoKumpel (the only step that needs sudo):
-#   sudo bash ~/achsokumpel-setup/host-setup.sh
+# One-time host setup for AchsoKumpel (run as root on deviofy-prod):
+#   bash /srv/achsokumpel-setup/host-setup.sh
 # Installs both nginx vhosts (proxies to 127.0.0.1:3030 and :4030) and gets a
-# Let's Encrypt certificate for both hostnames. Deploys after this are sudo-free.
+# Let's Encrypt certificate for both hostnames. Deploys run as root too.
 set -euo pipefail
 
 SETUP_DIR="$(cd "$(dirname "$0")" && pwd)"

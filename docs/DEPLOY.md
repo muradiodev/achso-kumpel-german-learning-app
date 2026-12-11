@@ -1,6 +1,6 @@
 # Deploying AchsoKumpel
 
-AchsoKumpel runs on Deviofy Prod (`144.91.114.194`, deviofy-prod) in `/home/web_deploy/achsokumpel`, as three
+AchsoKumpel runs on Deviofy Prod (`144.91.114.194`, deviofy-prod) in `/srv/achsokumpel`, as three
 Docker containers:
 
 | Container | Port | Domain |
@@ -31,7 +31,7 @@ It needs `deploy/secrets/server.env`, which holds the database password and is n
 You only do this once, when the domains are new:
 
 ```bash
-ssh -t -i ~/.ssh_deviofy/deviofy_root root@144.91.114.194 "bash /home/web_deploy/achsokumpel-setup/host-setup.sh"
+ssh -t -i ~/.ssh_deviofy/deviofy_root root@144.91.114.194 "bash /srv/achsokumpel-setup/host-setup.sh"
 ```
 
 It installs the two nginx vhosts from `deploy/nginx/` and gets a Let's Encrypt
